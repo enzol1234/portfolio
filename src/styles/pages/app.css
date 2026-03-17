@@ -1,0 +1,164 @@
+.page_content {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+#page_content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.lists_c {
+  width: 100%;
+  display: flex;
+  margin-top: 80px;
+}
+dl {
+  display: flex;
+  width: 100%;
+}
+.hero_content {
+  width: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  padding-top: 80px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: 100vh;
+}
+
+.hero_content li {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  position: relative;
+  padding: 10px 0;
+  font-size: var(--text-label);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.lines {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  overflow: hidden;
+}
+.inner_lines {
+  background-color: black;
+  width: 100%;
+  height: 100%;
+}
+
+.inner_linesright {
+  transform: translateX(-100%);
+}
+
+.inner_linesleft {
+  transform: translateX(100%);
+}
+.hero_content ul {
+  width: 100%;
+
+  padding: 0 20px;
+}
+
+.inner_linesright,
+.inner_linesleft {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.anim_p {
+  backface-visibility: hidden;
+}
+
+h1 {
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.char-wrapper {
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform: translateZ(0);
+}
+
+.links_codrops {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.links_left {
+  display: flex;
+  align-items: center;
+  will-change: transform, opacity, filter;
+}
+
+.links_right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+@media (max-width: 900px) {
+  .lists_c {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    margin-top: 80px;
+  }
+  dl {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .desktop {
+    display: none;
+    padding: 0 !important;
+
+    height: 0;
+  }
+  .lists_c ul {
+    width: 100%;
+  }
+  .hero_content ul {
+    width: 90%;
+
+    padding: 0 20px;
+  }
+
+  .links_codrops {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: var(--text-caption);
+    gap: 10px;
+    pointer-events: auto;
+    z-index: 20;
+  }
+}

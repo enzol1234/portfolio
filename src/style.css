@@ -1,0 +1,59 @@
+@import './styles/index.css';
+@import './styles/preloader.css';
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('../fonts/PPNeueMontreal-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --text_color: rgb(0, 0, 0);
+  --spacing: '20px';
+  --font-family-base: 'PP Neue Montreal', sans-serif;
+
+  /* ── Typographic Scale (SOTD-level: strict 4 steps) ────── */
+  --text-display: clamp(36px, 7vw, 120px);
+  --text-body: clamp(24px, 2.4vw, 38px);
+  --text-label: 13px;
+  --text-caption: 11px;
+
+  /* ── Font weights (variable font: only 2 used) ─────────── */
+  --fw-regular: 400;
+  --fw-medium: 500;
+
+  /* ── Letter-spacing (only 2 values) ─────────────────────── */
+  --ls-tight: -0.03em;
+  --ls-wide: 0.06em;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  font-family: var(--font-family-base);
+  background-color: #000000;
+  color: var(--text_color);
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+main {
+  background-color: #ffffff;
+  width: 100%;
+}
+
+/* When home slider is active, make main transparent */
+[data-namespace="home"] main {
+  background-color: transparent;
+}

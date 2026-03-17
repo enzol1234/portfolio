@@ -1,0 +1,7 @@
+@import "./reset.css";
+@import "./navigation/nav.css";
+@import "./navigation/links.css";
+@import "./pages/app.css";
+@import "./pages/slider.css";
+@import "./pages/case.css";
+@import "./variables.css";

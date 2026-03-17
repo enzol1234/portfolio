@@ -1,0 +1,378 @@
+/* ============================================
+   Three.js Slider Background — Home Page
+   ============================================ */
+
+/* Container for the full-screen slider background */
+.slider-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Three.js canvas fills the hero */
+.slider-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  cursor: grab;
+}
+
+.slider-canvas:active {
+  cursor: grabbing;
+}
+
+/* Film grain overlay — subtle texture */
+.hero--slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  animation: grain 0.5s steps(4) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, -2px); }
+}
+
+/* Active slide metadata display */
+.slide-meta {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  z-index: 10;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-family-base);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+}
+
+.hero--slider .slide-meta {
+  display: none;
+}
+
+.slide-title,
+.slide-count {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.slider-active .slide-title,
+.slider-active .slide-count {
+  opacity: 1;
+}
+
+/* ============================================
+   Hero overrides when slider is present
+   ============================================ */
+.hero--slider {
+  position: relative;
+  background-color: #0a0a0a;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-namespace="home"] {
+  transform: none !important;
+  backface-visibility: visible;
+}
+
+[data-namespace="home"][data-transition="container"] {
+  transform: none !important;
+  backface-visibility: visible;
+}
+
+[data-namespace="home"] .page_content,
+[data-namespace="home"] #page_content {
+  transform: none !important;
+  backface-visibility: visible;
+}
+
+/* Make all hero content sit above the slider */
+.hero--slider .hero_content {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+/* Re-enable pointer events on interactive children */
+.hero--slider .links_codrops,
+.hero--slider .home_manifesto,
+.hero--slider .hero__bottom,
+.hero--slider .project-selector,
+.hero--slider .project-selector__item {
+  pointer-events: auto;
+}
+
+/* ── Manifesto — optical center of the viewport ─────────── */
+.home_manifesto {
+  width: min(720px, calc(100% - 64px));
+  padding-left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-self: start;
+  align-self: center;
+}
+
+.home_manifesto .anim_p {
+  font-family: var(--font-family-base);
+  font-size: var(--text-body);
+  font-weight: var(--fw-medium);
+  line-height: 1.15;
+  letter-spacing: var(--ls-tight);
+  color: #ffffff;
+  will-change: transform, opacity, filter;
+}
+
+/* ── Bottom zone: title+status left, projects right ─────── */
+.hero__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 32px 32px 32px;
+  gap: 24px;
+}
+
+.hero__bottom-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.project-selector__item {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.22);
+  font-family: var(--font-family-base);
+  font-size: var(--text-label);
+  font-weight: var(--fw-regular);
+  line-height: 1.15;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  text-align: right;
+  cursor: pointer;
+  transition: color 0.22s ease, transform 0.22s ease;
+  will-change: transform, opacity, filter;
+}
+
+.project-selector__item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  width: 6px;
+  height: 6px;
+  background: #7cfc00;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.6);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.project-selector__item:hover,
+.project-selector__item:focus-visible {
+  color: rgba(255, 255, 255, 0.68);
+  outline: none;
+}
+
+.project-selector__item.is-active {
+  color: #ffffff;
+  transform: none;
+}
+
+.project-selector__item.is-active::before {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* White text for all hero elements over dark slider */
+.hero--slider .hero_content li {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hero--slider .hero_content .anim_p,
+.hero--slider .hero_content .anim_p2 {
+  color: #ffffff;
+  mix-blend-mode: difference;
+  position: relative;
+  z-index: 1;
+}
+
+.hero--slider .hero_content h1 {
+  color: #ffffff;
+  mix-blend-mode: difference;
+  position: relative;
+  z-index: 1;
+  backface-visibility: visible;
+  perspective: none;
+}
+
+.hero--slider .home_title,
+.hero--slider .home_title .char-wrapper,
+.hero--slider .home_title .char-wrapper > *,
+.hero--slider .home_title div,
+.hero--slider .home_title span {
+  color: #ffffff;
+  mix-blend-mode: difference;
+  backface-visibility: visible;
+}
+
+.hero--slider .links_codrops a,
+.hero--slider .links_codrops link-c {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Line separators in white */
+.hero--slider .inner_lines {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Link underline hover in white */
+.hero--slider .line_a_inner {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Links text color */
+.hero--slider .links {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ============================================
+   Custom Cursor — "Open Case"
+   ============================================ */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.custom-cursor__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-3px, -3px);
+}
+
+.custom-cursor__square {
+  width: 6px;
+  height: 6px;
+  background: #7cfc00;
+  flex-shrink: 0;
+}
+
+.custom-cursor__text {
+  font-family: var(--font-family-base);
+  font-size: 9px;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Hide native cursor when custom cursor is active */
+.slider-bg.cursor-active,
+.slider-bg.cursor-active .slider-canvas {
+  cursor: none !important;
+}
+
+.hero--slider:has(.slider-bg.cursor-active) .hero_content {
+  cursor: none;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 900px) {
+  .slide-meta {
+    bottom: 20px;
+    padding: 0 1rem;
+    font-size: var(--text-caption);
+  }
+
+  .home_manifesto {
+    width: calc(100% - 40px);
+    padding-left: 20px;
+    margin-top: -2vh;
+    gap: 4px;
+  }
+
+  .home_manifesto .anim_p {
+    font-size: clamp(18px, 5vw, 26px);
+    line-height: 1.18;
+  }
+
+  .hero__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 20px 24px 20px;
+    gap: 20px;
+  }
+
+  .hero__bottom-left {
+    gap: 8px;
+  }
+
+  .project-selector {
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .project-selector__item {
+    font-size: var(--text-caption);
+    text-align: left;
+  }
+}
+
+/* ============================================
+   Reduced motion — skip blur & grain
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .hero--slider::after {
+    animation: none;
+  }
+
+  .home_manifesto .anim_p,
+  .project-selector__item,
+  .links_left,
+  .links {
+    will-change: auto !important;
+    filter: none !important;
+  }
+}

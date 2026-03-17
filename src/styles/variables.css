@@ -1,0 +1,33 @@
+h1 {
+  overflow: hidden;
+  line-height: 82%;
+}
+
+.home_title {
+  font-size: var(--text-display);
+  font-weight: var(--fw-medium);
+  line-height: 0.88;
+  letter-spacing: var(--ls-tight);
+}
+
+.about_title {
+  font-size: 26vw;
+}
+.capabilities_title,
+.experiments_title,
+.process_title,
+.archive_title,
+.project_title {
+  font-size: 26vw;
+}
+.overflow {
+  overflow: hidden;
+}
+
+.title {
+  transform: translateY(100%) rotateX(80deg);
+}
+[data-transition='container'] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}

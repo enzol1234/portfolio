@@ -1,0 +1,214 @@
+/* ============================================
+   Project Case Study — Below-fold content
+   ============================================
+   The hero section uses the shared .hero /
+   .hero_content / .lists_c / h1 pattern
+   styled by app.css + variables.css.
+   
+   This file styles only the below-fold
+   case-body section: discovery, delivery,
+   outcome, gallery, stats, and next project.
+   ============================================ */
+
+/* ── White background for project pages ─────── */
+[data-namespace="project"] main {
+  background-color: #ffffff;
+}
+
+/* ── Case body container ────────────────────── */
+.case-body {
+  width: 100%;
+  padding: 0 32px;
+}
+
+/* ── Hero image (below fold) ────────────────── */
+.case-body__hero-img {
+  width: 100%;
+  max-width: 1200px;
+  margin: 80px auto 0;
+  overflow: hidden;
+}
+
+.case-body__photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* ── Sections (Discovery / Delivery / Outcome) ─ */
+.case-body__section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 120px 0 0;
+}
+
+.case-body__number {
+  display: block;
+  font-size: var(--text-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  color: rgba(0, 0, 0, 0.25);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 16px;
+}
+
+.case-body__heading {
+  font-family: var(--font-family-base);
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+  margin: 0 0 48px;
+  color: #000;
+}
+
+.case-body__text {
+  font-family: var(--font-family-base);
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: var(--fw-regular);
+  line-height: 1.7;
+  color: rgba(0, 0, 0, 0.5);
+  margin: 0;
+  max-width: 640px;
+}
+
+/* ── Gallery ────────────────────────────────── */
+.case-body__gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 80px;
+}
+
+.case-body__gallery-img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+  transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.case-body__gallery-img:hover {
+  transform: scale(1.02);
+}
+
+/* ── Outcome stats ──────────────────────────── */
+.case-body__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 64px;
+}
+
+.case-body__stat {
+  padding: 32px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.case-body__stat-value {
+  display: block;
+  font-family: var(--font-family-base);
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+  color: #000;
+}
+
+.case-body__stat-label {
+  display: block;
+  font-size: var(--text-label);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.35);
+  margin-top: 12px;
+}
+
+/* ── Next project ───────────────────────────── */
+.case-body__next {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 160px 0 120px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: 120px;
+}
+
+.case-body__next-label {
+  display: block;
+  font-size: var(--text-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.3);
+  margin-bottom: 24px;
+}
+
+.case-body__next-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 24px;
+  text-decoration: none;
+  color: #000;
+  transition: opacity 0.3s ease;
+}
+
+.case-body__next-link:hover {
+  opacity: 0.5;
+}
+
+.case-body__next-name {
+  font-family: var(--font-family-base);
+  font-size: clamp(36px, 6vw, 96px);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 900px) {
+  .case-body {
+    padding: 0 20px;
+  }
+
+  .case-body__hero-img {
+    margin-top: 48px;
+  }
+
+  .case-body__section {
+    padding: 80px 0 0;
+  }
+
+  .case-body__gallery {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+
+  .case-body__stats {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .case-body__stat {
+    padding: 24px 0;
+  }
+
+  .case-body__next {
+    padding: 80px 0 80px;
+    margin-top: 80px;
+  }
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .case-body__gallery-img {
+    transition: none !important;
+  }
+}

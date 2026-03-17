@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building Asynchronous Page Transitions in Vanilla JavaScript</title>
+  <meta name="description" content="In this tutorial, we'll build a lightweight async page transition system from scratch using vanilla JavaScript, GSAP, and Vite.
+" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.svg" />
+</head>
+
+<body>
+  <!-- Preloader — Jonas Reymondin style -->
+  <div class="loader">
+    <div class="loader__bg"></div>
+    <div class="loader__inner">
+      <div class="loader__text"><span>Design Folio</span></div>
+      <div class="loader__rolling">
+        <div class="loader__digit"><div class="loader__digit-track"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
+        <div class="loader__digit"><div class="loader__digit-track"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <header-c></header-c>
+    <div data-transition="wrapper">
+      <div data-transition="container" data-namespace="home">
+        <main id="page_content" class="page_content"></main>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

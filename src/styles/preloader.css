@@ -1,0 +1,103 @@
+/* ============================================
+   Preloader — Jonas Reymondin style
+   Light bg · centered · half-width · rolling digits
+   ============================================ */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: all;
+  overflow: hidden;
+}
+
+/* ── Background layer (animated separately) ─────────────── */
+.loader__bg {
+  position: absolute;
+  inset: 0;
+  background: #f0f0f0;
+  z-index: -1;
+  will-change: opacity;
+}
+
+/* ── Inner: left half, space-between ──────────────────────── */
+.loader__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(50% + clamp(1rem, 1rem + 8 / 960 * (100vw - 480px), 2rem));
+  padding: clamp(1rem, 1rem + 8 / 960 * (100vw - 480px), 2rem);
+  color: #0a0a0a;
+  font-family: var(--font-family-base);
+  font-size: clamp(0.875rem, 0.875rem + 2 / 960 * (100vw - 480px), 1.125rem);
+  text-transform: uppercase;
+  line-height: 1.1em;
+  position: relative;
+  z-index: 1;
+  will-change: opacity;
+}
+
+@media only screen and (max-width: 900px) {
+  .loader__inner {
+    width: 100%;
+  }
+}
+
+/* ── Text: reveal from below ──────────────────────────────── */
+.loader__text {
+  overflow: hidden;
+}
+
+.loader__text span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ── Rolling number (slot machine digits) ─────────────────── */
+.loader__rolling {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  line-height: 1;
+  position: relative;
+}
+
+.loader__digit {
+  display: inline-block;
+  height: 1em;
+  min-width: 0.6em;
+  overflow: hidden;
+  position: relative;
+  line-height: 1;
+  will-change: transform;
+}
+
+.loader__digit-track {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.loader__digit-track span {
+  display: flex;
+  flex-shrink: 0;
+  height: 1em;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ── Complete: remove from flow ─────────────────────────── */
+.loader.is-done {
+  pointer-events: none;
+  visibility: hidden;
+}
