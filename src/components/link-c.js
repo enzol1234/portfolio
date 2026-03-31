@@ -3,12 +3,17 @@ import { gsap } from "../lib";
 class Link extends HTMLElement {
   constructor() {
     super();
+    this._originalText = null;
     this.handleClick = this.handleClick.bind(this);
     this.handleHoverIn = this.handleHoverIn.bind(this);
     this.handleHoverOut = this.handleHoverOut.bind(this);
   }
 
   connectedCallback() {
+    // Cache original text BEFORE first render (subsequent reads would return duplicated chars)
+    if (!this._originalText) {
+      this._originalText = this.textContent.trim();
+    }
     this.render();
     if (this.link) {
       this.link.addEventListener("click", this.handleClick);
@@ -55,26 +60,32 @@ class Link extends HTMLElement {
   }
 
   handleHoverIn() {
-    const line = this.querySelector(".line_a_inner");
-
-    if (!line) {
-      this.link.style.cursor = "default";
-      return;
-    }
+    const inners = this.querySelectorAll(".link-char__inner");
+    if (!inners.length) return;
 
     this.link.style.cursor = "pointer";
-    gsap.set(line, { x: "-101%" });
-    gsap.killTweensOf(line);
-    gsap.to(line, { x: 0, duration: 0.8, ease: "power3.out" });
+    gsap.killTweensOf(inners);
+    gsap.to(inners, {
+      yPercent: -50,
+      duration: 0.3,
+      ease: "power2.inOut",
+      stagger: 0.018,
+      overwrite: true,
+    });
   }
 
   handleHoverOut() {
-    const line = this.querySelector(".line_a_inner");
+    const inners = this.querySelectorAll(".link-char__inner");
+    if (!inners.length) return;
 
-    if (!line) return;
-
-    gsap.killTweensOf(line);
-    gsap.to(line, { x: "101%", duration: 0.5, ease: "power3.out" });
+    gsap.killTweensOf(inners);
+    gsap.to(inners, {
+      yPercent: 0,
+      duration: 0.3,
+      ease: "power2.inOut",
+      stagger: 0.018,
+      overwrite: true,
+    });
   }
 
   handleClick(e) {
@@ -87,15 +98,25 @@ class Link extends HTMLElement {
 
   render() {
     const href = this.getAttribute("href");
-    const text = this.textContent.trim();
+    const text = this._originalText || this.textContent.trim();
     const blank = this.getAttribute("target") || null;
     const rel = this.getAttribute("rel") || null;
+
+    const chars = text.split("").map((char) => {
+      const c = char === " " ? "&nbsp;" : char;
+      return (
+        `<span class="link-char">` +
+          `<span class="link-char__inner">` +
+            `<span>${c}</span>` +
+            `<span>${c}</span>` +
+          `</span>` +
+        `</span>`
+      );
+    }).join("");
+
     this.innerHTML = /*html*/ `
       <a href="${href}" ${rel ? `rel="${rel}"` : ""} ${blank ? `target="${blank}"` : ""} class="links items_anim">
-        ${text}
-        <div class="line_a">
-          <div class="line_a_inner"></div>
-        </div>
+        <span class="link-roll">${chars}</span>
       </a>
     `;
 

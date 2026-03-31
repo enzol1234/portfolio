@@ -23,17 +23,20 @@ export function wrap_lines(el) {
 }
 
 export function wrap_chars(el) {
-  // el.chars.forEach((char) => {
-  //   const wrapper = document.createElement("span");
-  //   wrapper.style.cssText = `
-  //     overflow-y: hidden;
-  //     perspective: 1000px;
-  //     background-color:aqua;
-  //   `;
-  //   wrapper.classList.add("char-wrapper");
-  //   char.parentNode.insertBefore(wrapper, char);
-  //   wrapper.appendChild(char);
-  // });
+  el.chars.forEach((char) => {
+    const wrapper = document.createElement("span");
+    wrapper.style.cssText = `
+      display: inline-block;
+      line-height: 1;
+      padding: 0.15em 0.03em;
+      margin: -0.15em -0.03em;
+      vertical-align: top;
+      clip-path: inset(-0.15em -0.03em);
+    `;
+    wrapper.classList.add("char-wrapper");
+    char.parentNode.insertBefore(wrapper, char);
+    wrapper.appendChild(char);
+  });
 
   gsap.set(el.chars, {
     y: "100%",

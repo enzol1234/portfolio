@@ -15,18 +15,35 @@
   --font-family-base: 'PP Neue Montreal', sans-serif;
 
   /* ── Typographic Scale (SOTD-level: strict 4 steps) ────── */
-  --text-display: clamp(36px, 7vw, 120px);
-  --text-body: clamp(24px, 2.4vw, 38px);
-  --text-label: 13px;
+  --text-display: clamp(40px, 7.5vw, 130px);
+  --text-body: clamp(22px, 2.2vw, 36px);
+  --text-label: 12px;
   --text-caption: 11px;
 
   /* ── Font weights (variable font: only 2 used) ─────────── */
   --fw-regular: 400;
-  --fw-medium: 500;
+  --fw-medium: 450;
 
   /* ── Letter-spacing (only 2 values) ─────────────────────── */
-  --ls-tight: -0.03em;
-  --ls-wide: 0.06em;
+  --ls-tight: -0.04em;
+  --ls-wide: 0.08em;
+
+  /* ── Vercel-inspired tokens ─────────────────────────────── */
+  --v-bg: #000000;
+  --v-bg-secondary: #0a0a0a;
+  --v-bg-tertiary: #111111;
+  --v-border: rgba(255, 255, 255, 0.08);
+  --v-border-hover: rgba(255, 255, 255, 0.15);
+  --v-text-primary: #ededed;
+  --v-text-secondary: #a1a1a1;
+  --v-text-tertiary: #666666;
+  --v-accent: #0070f3;
+  --v-accent-hover: #0060df;
+  --v-success: #0070f3;
+  --v-radius: 8px;
+  --v-radius-lg: 12px;
+  --v-transition: 150ms ease;
+  --v-transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 body {
@@ -34,10 +51,11 @@ body {
   padding: 0;
   position: relative;
   font-family: var(--font-family-base);
-  background-color: #000000;
+  background-color: var(--v-bg);
   color: var(--text_color);
 
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
@@ -49,11 +67,14 @@ select {
 }
 
 main {
-  background-color: #ffffff;
+  background-color: var(--v-bg);
   width: 100%;
+  color: var(--v-text-primary);
 }
 
 /* When home slider is active, make main transparent */
 [data-namespace="home"] main {
   background-color: transparent;
 }
+
+/* Experiments page — dark mode (see experiments.css) */

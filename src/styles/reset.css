@@ -3,6 +3,32 @@ html {
   -webkit-text-size-adjust: none;
   -webkit-font-smoothing: antialiased;
 }
+
+/* ── Lenis smooth scroll ─────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scrollbar-width: none;
+}
 h1,
 h2,
 h3,
@@ -70,13 +96,12 @@ ul {
   border-width: 0;
 }
 ::selection {
-  background-color: #676767;
-  mix-blend-mode: difference;
+  background-color: var(--v-accent);
   color: #ffffff;
 }
 
 ::-moz-selection {
-  background-color: #000000;
+  background-color: var(--v-accent);
   color: #ffffff;
 }
 ::-webkit-scrollbar {

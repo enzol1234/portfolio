@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Building Asynchronous Page Transitions in Vanilla JavaScript</title>
+  <title>Enzo Ludot | Senior Product Designer</title>
   <meta name="description" content="In this tutorial, we'll build a lightweight async page transition system from scratch using vanilla JavaScript, GSAP, and Vite.
 " />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -12,16 +12,71 @@
 </head>
 
 <body>
-  <!-- Preloader — Jonas Reymondin style -->
+  <!-- Preloader — CWM style -->
   <div class="loader">
     <div class="loader__bg"></div>
-    <div class="loader__inner">
-      <div class="loader__text"><span>Design Folio</span></div>
-      <div class="loader__rolling">
-        <div class="loader__digit"><div class="loader__digit-track"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
-        <div class="loader__digit"><div class="loader__digit-track"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
+
+    <!-- Centered vertical midline -->
+    <div class="loader__mid-wrap">
+      <div class="loader__midline"></div>
+    </div>
+
+    <!-- Status text (top-left) -->
+    <p class="loader__status" data-loader-blink>[<span class="loader__status-hl">loading</span>:folio]</p>
+
+    <!-- Dial indicators (vertical column, right edge) -->
+    <div class="loader__dials">
+      <div class="loader__dial loader__dial--accent"></div>
+      <div class="loader__dial loader__dial--white"></div>
+      <div class="loader__dial loader__dial--white"></div>
+      <div class="loader__dial loader__dial--white"></div>
+      <div class="loader__dial loader__dial--gray"></div>
+      <div class="loader__dial loader__dial--gray"></div>
+      <div class="loader__dial loader__dial--gray"></div>
+      <div class="loader__dial"></div>
+      <div class="loader__dial"></div>
+      <div class="loader__dial"></div>
+      <div class="loader__dial loader__dial--white"></div>
+    </div>
+
+    <!-- Percentage counter (bottom, full-width) -->
+    <div class="loader__percentt">
+      <div class="loader__percent-wrap" data-loader-div>
+        <div class="loader__percent-contain">
+          <h1 class="loader__percent" data-loader-blink data-loader-percent>0</h1>
+          <h1 class="loader__percent loader__percent-icon" data-loader-blink>%</h1>
+        </div>
       </div>
     </div>
+
+    <!-- Details panel (left side, vertically centered) -->
+    <div class="loader__details-wrap">
+      <div class="loader__details-top">
+        <div class="loader__details-blocks">
+          <div class="loader__block" data-pulse></div>
+          <div class="loader__block loader__block--stroke"></div>
+        </div>
+        <p class="loader__mono" data-loader-text>©EL — 2026</p>
+        <div class="loader__details-text">
+          <p class="loader__mono loader__mono--dim" data-loader-text>prjct by</p>
+          <div class="loader__details-col">
+            <p class="loader__mono" data-loader-text>enzo ludot</p>
+            <p class="loader__mono" data-loader-text>senior product designer</p>
+          </div>
+        </div>
+        <div class="loader__details-text">
+          <p class="loader__mono loader__mono--dim" data-loader-text>// site.loading</p>
+          <div class="loader__details-col">
+            <p class="loader__mono" data-loader-text>[f] Scripts() {</p>
+            <p class="loader__mono loader__mono--indent" data-loader-text>initLenis();</p>
+            <p class="loader__mono loader__mono--indent" data-loader-text>initSlider();</p>
+            <p class="loader__mono loader__mono--indent" data-loader-text>initRouter();</p>
+            <p class="loader__mono" data-loader-text>}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div id="app">
@@ -31,6 +86,25 @@
         <main id="page_content" class="page_content"></main>
       </div>
     </div>
+
+    <!-- NaughtyDuk-style transition overlay -->
+    <div class="nd-transition-overlay" aria-hidden="true">
+      <div class="nd-transition-overlay__inner">
+        <div class="nd-transition-overlay__route nd-transition-overlay__route--top">
+          <span class="nd-transition-overlay__from"></span>
+          <span class="nd-transition-overlay__arrow">→</span>
+          <span class="nd-transition-overlay__to"></span>
+        </div>
+        <div class="nd-transition-overlay__route nd-transition-overlay__route--bottom">
+          <span class="nd-transition-overlay__year"></span>
+          <span class="nd-transition-overlay__arrow">→</span>
+          <span class="nd-transition-overlay__loading">LOADING</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Film grain overlay -->
+    <div class="nd-film-grain" aria-hidden="true"></div>
   </div>
 
   <script type="module" src="/src/main.js"></script>

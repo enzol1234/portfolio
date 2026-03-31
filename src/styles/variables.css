@@ -1,13 +1,14 @@
 h1 {
-  overflow: hidden;
-  line-height: 82%;
+  overflow: visible;
+  line-height: 1;
 }
 
 .home_title {
   font-size: var(--text-display);
-  font-weight: var(--fw-medium);
-  line-height: 0.88;
-  letter-spacing: var(--ls-tight);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  max-width: 100%;
 }
 
 .about_title {
@@ -31,3 +32,12 @@ h1 {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
+
+/* ── Container backgrounds — Vercel-inspired dark palette ── */
+[data-namespace="home"][data-transition='container'] { background: var(--v-bg); }
+[data-namespace="about"][data-transition='container'],
+[data-namespace="capabilities"][data-transition='container'] { background: var(--v-bg); }
+[data-namespace="project"][data-transition='container'] { background: var(--v-bg-secondary); }
+[data-namespace="experiments"][data-transition='container'] { background: var(--v-bg); }
+[data-namespace="contact"][data-transition='container'] { background: var(--v-bg); }
+[data-namespace="archive"][data-transition='container'] { background: var(--v-bg-secondary); }

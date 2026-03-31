@@ -1,0 +1,302 @@
+/* ════════════════════════════════════════════════
+   CONTACT PAGE — Ravi Klaassens clone
+   ════════════════════════════════════════════════ */
+
+/* ── Hero: dark, full-viewport ── */
+.hero--contact {
+  background-color: var(--v-bg);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: stretch;
+}
+
+.hero--contact .hero_content {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 0;
+  opacity: 0;
+  width: 100%;
+}
+
+/* Nav color override (white on dark) */
+.hero--contact .links_left link-c,
+.hero--contact .links_left a,
+.hero--contact .links_right link-c,
+.hero--contact .links_right a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ════════════════════════════════════════════════
+   LAYOUT — two-column grid (like RK)
+   ════════════════════════════════════════════════ */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 0 clamp(40px, 5vw, 100px);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(120px, 15vh, 200px) clamp(32px, 5vw, 80px) clamp(40px, 5vh, 60px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-content: center;
+}
+
+/* ── Left column ── */
+.contact__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  grid-row: 1;
+}
+
+/* ── Title ── */
+.contact__title {
+  font-family: var(--font-family-base);
+  font-size: clamp(44px, 5.8vw, 88px);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  margin-bottom: clamp(24px, 3vh, 40px);
+}
+
+.contact__title-line {
+  display: block;
+}
+
+/* SplitText clip mask */
+.contact__line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* ── Monogram ── */
+.contact__monogram {
+  overflow: hidden;
+}
+
+.contact__monogram-text {
+  display: block;
+  font-family: var(--font-family-base);
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+}
+
+/* ── Right column ── */
+.contact__right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  grid-row: 1;
+}
+
+/* ── Contact rows ── */
+.contact__rows {
+  margin-bottom: clamp(32px, 4vh, 56px);
+}
+
+.contact__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--v-border);
+  will-change: transform;
+}
+
+.contact__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(16px, 2vh, 26px) 0;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.contact__row:hover {
+  opacity: 0.5;
+}
+
+.contact__row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact__label {
+  font-family: var(--font-family-base);
+  font-size: clamp(15px, 1.4vw, 22px);
+  font-weight: var(--fw-regular);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.contact__arrow {
+  font-family: var(--font-family-base);
+  font-size: clamp(11px, 0.75vw, 13px);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* ── Status badges (RK-style cards with image) ── */
+.contact__badges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.5vw, 24px);
+}
+
+.contact__badge {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--v-border);
+  border-radius: var(--v-radius-lg);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.contact__badge-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.contact__badge-img-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  will-change: transform;
+}
+
+.contact__badge-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(12px, 1.2vw, 18px) clamp(14px, 1.4vw, 20px);
+}
+
+.contact__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v-accent);
+  box-shadow: 0 0 6px rgba(0, 112, 243, 0.45);
+  flex-shrink: 0;
+  animation: contactPulse 2.4s ease-in-out infinite;
+}
+
+.contact__badge-label {
+  font-family: var(--font-family-base);
+  font-size: clamp(11px, 0.8vw, 13px);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+}
+
+@keyframes contactPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ── Footer ── */
+.contact__footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: clamp(40px, 6vh, 80px);
+}
+
+.contact__footer-left {
+  display: flex;
+  gap: clamp(16px, 2vw, 32px);
+}
+
+.contact__social {
+  font-family: var(--font-family-base);
+  font-size: clamp(11px, 0.75vw, 13px);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.35s ease;
+}
+
+.contact__social:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.contact__footer-label {
+  font-family: var(--font-family-base);
+  font-size: clamp(11px, 0.75vw, 13px);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════════════════════
+   RESPONSIVE — stack on mobile
+   ════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .contact {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 0;
+    padding: 120px 20px 32px;
+    align-content: start;
+  }
+
+  .contact__left {
+    grid-row: auto;
+    margin-bottom: 36px;
+  }
+
+  .contact__right {
+    grid-row: auto;
+  }
+
+  .contact__title {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  .contact__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 14px 0;
+  }
+
+  .contact__badges {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .contact__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 36px;
+  }
+}
+
+@media (max-width: 500px) {
+  .contact__badges {
+    grid-template-columns: 1fr;
+  }
+}

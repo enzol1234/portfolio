@@ -1,0 +1,82 @@
+/* ═══════════════════════════════════════════════════════
+   NaughtyDuk-style Transition Overlay
+
+   Full-screen dark panel that slides vertically to cover/reveal.
+   Contains cinematic route text during transition.
+   ═══════════════════════════════════════════════════════ */
+
+.nd-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: var(--v-bg, #000);
+  visibility: hidden;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.nd-transition-overlay__inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.nd-transition-overlay__route {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-family-base);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v-text-tertiary, rgba(255, 255, 255, 0.35));
+  opacity: 0;
+}
+
+.nd-transition-overlay__route--top {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nd-transition-overlay__route--bottom {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nd-transition-overlay__arrow {
+  font-size: 8px;
+  opacity: 0.5;
+}
+
+.nd-transition-overlay__from,
+.nd-transition-overlay__to,
+.nd-transition-overlay__year,
+.nd-transition-overlay__loading {
+  font-family: var(--font-family-base);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Film Grain Overlay
+
+   Subtle noise texture over the entire viewport.
+   Matches NaughtyDuk's grained.min.js effect.
+   ═══════════════════════════════════════════════════════ */
+
+/* Film grain disabled — the 200%×200% SVG feTurbulence element
+   animated at 12fps causes GPU compositing flashes during transitions.
+   SOTD-tier sites rely on clean motion, not grain overlays. */
+.nd-film-grain {
+  display: none;
+}

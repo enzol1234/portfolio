@@ -1,76 +1,32 @@
-<section class="hero">
-  <div class="hero_content">
-    <div class="links_codrops">
-      <div class="links_left">
-        <link-c href="/">ENZO LUDOT</link-c>
-      </div>
-      <div class="links_right">
-        <link-c href="/capabilities">Capabilities</link-c>
-        <link-c href="/experiments">Experiments</link-c>
-        <link-c href="/process">Process</link-c>
-        <link-c href="/archive">Archive</link-c>
-      </div>
-    </div>
-    <div class="lists_c">
-      <ul>
-        <li>
-          <div class="lines">
-            <div class="inner_lines inner_linesleft"></div>
-          </div>
-        </li>
-        <li>
-          <p class="anim_p">NAME</p>
-          <p class="anim_p">Archive Inventory</p>
-          <div class="lines">
-            <div class="inner_lines inner_linesleft"></div>
-          </div>
-        </li>
-        <li>
-          <p class="anim_p">CURATOR</p>
-          <p class="anim_p">Studio Collection</p>
-          <div class="lines">
-            <div class="inner_lines inner_linesleft"></div>
-          </div>
-        </li>
-        <li>
-          <p class="anim_p">YEAR</p>
-          <p class="anim_p">2026</p>
-          <div class="lines">
-            <div class="inner_lines inner_linesleft"></div>
-          </div>
-        </li>
-      </ul>
+<div class="arc" data-archive>
 
-      <ul>
-        <li class="desktop">
-          <div class="lines desktop">
-            <div class="inner_lines inner_linesright"></div>
-          </div>
-        </li>
-        <li>
-          <p class="anim_p2">LOCATION</p>
-          <p class="anim_p2">Private Rooms, Paris</p>
-          <div class="lines">
-            <div class="inner_lines inner_linesright"></div>
-          </div>
-        </li>
-        <li>
-          <p class="anim_p2">TYPE</p>
-          <p class="anim_p2">Catalog archive</p>
-          <div class="lines">
-            <div class="inner_lines inner_linesright"></div>
-          </div>
-        </li>
-        <li>
-          <p class="anim_p2">ENTRIES</p>
-          <p class="anim_p2">128 records</p>
-          <div class="lines">
-            <div class="inner_lines inner_linesright"></div>
-          </div>
-        </li>
-      </ul>
+  <!-- Right sidebar — description + large title -->
+  <div class="arc__sidebar" data-sidebar>
+    <div class="arc__sidebar-desc">
+      A curated collection of work, from collaborations and experiments to personal projects, capturing both finished pieces and ideas in motion.
     </div>
-
-    <h1 class="archive_title">AR.128</h1>
+    <div class="arc__sidebar-title" aria-hidden="true">
+      <svg viewBox="0 0 100 107" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 107L42.3582 0H57.0034L100 107H86.4439L57.6418 33.7005C56.4401 30.6197 55.2259 27.5139 53.9992 24.3831C52.7976 21.2272 51.621 18.1214 50.4694 15.0657C49.3429 12.0099 48.1662 8.79143 46.9395 5.4101H52.009C50.8825 8.76638 49.781 11.9598 48.7045 14.9905C47.628 17.9961 46.4889 21.0769 45.2873 24.2328C44.0856 27.3887 42.884 30.5446 41.6823 33.7005L13.3308 107H0ZM23.1318 76.9814V65.7479H76.8307V76.9814H23.1318Z" fill="currentColor"/>
+      </svg>
+    </div>
   </div>
-</section>
+
+  <!-- Project list -->
+  <div class="arc__projects" data-projects>
+    <div class="arc__thead">
+      <p>Project</p>
+      <p>Category</p>
+      <p>Client</p>
+      <p>Year</p>
+    </div>
+    <div class="arc__line" data-line></div>
+    <div class="arc__list" data-archive-list></div>
+  </div>
+
+  <!-- Floating gallery preview — vertical scroll of project images, right side -->
+  <div class="arc__gallery" data-gallery>
+    <div class="arc__gallery-inner" data-gallery-inner></div>
+  </div>
+
+</div>

@@ -1,0 +1,208 @@
+/* ============================================
+   Experiments — Tomoya Okada /playground/ clone
+   Fixed cover + centered main image + thumb column
+   Scroll-driven gallery via GSAP ScrollTrigger
+   ============================================ */
+
+/* ── Override parent transforms that break position: fixed ──
+   [data-transition='container'] and .page_content both have
+   transform: translateZ(0) which creates a new containing block,
+   making position: fixed behave like position: absolute.
+   We disable that for this page so cover / main-image / ball
+   remain pinned to the viewport while thumbnails scroll. ── */
+[data-namespace="experiments"][data-transition='container'] {
+  transform: none;
+  backface-visibility: visible;
+}
+
+[data-namespace="experiments"] .page_content {
+  transform: none;
+  backface-visibility: visible;
+}
+
+/* Override the default #page_content flex centering which
+   fights with our fixed + relative layout. */
+[data-namespace="experiments"] #page_content {
+  display: block;
+}
+
+/* ── Dark scope ── */
+[data-namespace="experiments"] main {
+  background-color: var(--v-bg);
+}
+
+/* ── Page shell ── */
+.pg {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  z-index: 1;
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════════
+   COVER TEXT — fixed top-left
+   Matches: .playground__cover
+   ═══════════════════════════════════════════════ */
+.pg__cover {
+  position: fixed;
+  left: 30px;
+  top: 120px;
+  z-index: 3;
+}
+
+.pg__title {
+  font-family: var(--font-family-base);
+  font-size: clamp(36px, 3.5vw, 52px);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  line-height: 1.15;
+}
+
+.pg__text {
+  font-family: var(--font-family-base);
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 400;
+  line-height: 1.65;
+  width: clamp(320px, 22vw, 420px);
+  margin: 0;
+}
+
+/* SplitText wrappers */
+.pg__split-line {
+  display: inline-block;
+  height: fit-content;
+  overflow: hidden;
+}
+
+.pg__split-word {
+  display: inline-block;
+  transform: translateY(105%);
+}
+
+/* ═══════════════════════════════════════════════
+   MAIN IMAGE — fixed, centered, full viewport
+   Matches: .playground__main-image
+   ═══════════════════════════════════════════════ */
+.pg__main-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pg__main-image img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   THUMBNAIL COLUMN — right side, scrollable
+   Matches: .playground__sub-images
+   ═══════════════════════════════════════════════ */
+.pg__thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: auto;
+  padding-block: 50vh;
+  padding-right: 3rem;
+  position: relative;
+  width: fit-content;
+  z-index: 1;
+}
+
+.pg__thumb {
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pg__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   BALL — scroll position indicator
+   Matches: .playground__ball
+   ═══════════════════════════════════════════════ */
+.pg__ball {
+  position: fixed;
+  right: 140px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 100vmax;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE (≤ 767px)
+   Matches Tomoya's mobile breakpoint
+   ═══════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .pg {
+    padding-inline: 20px;
+  }
+
+  .pg__cover {
+    left: 20px;
+    top: 110px;
+  }
+
+  .pg__title {
+    font-size: 22px;
+  }
+
+  .pg__text {
+    font-size: 12px;
+    width: 260px;
+  }
+
+  .pg__thumbs {
+    gap: 5px;
+    padding-block: 50svh;
+    padding-right: 0;
+  }
+
+  .pg__thumb {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pg__ball {
+    right: 6px;
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR HIDE
+   ═══════════════════════════════════════════════ */
+[data-namespace="experiments"] {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+[data-namespace="experiments"]::-webkit-scrollbar {
+  display: none;
+}
+

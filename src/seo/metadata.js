@@ -1,11 +1,11 @@
 const metaConfig = {
   home: {
-    title: "Building Asynchronous Page Transitions in Vanilla JavaScript",
+    title: "Enzo Ludot | Senior Product Designer",
     description: "In this tutorial, we'll build a lightweight async page transition system from scratch using vanilla JavaScript, GSAP, and Vite",
 
   },
   about: {
-  title: "Building Asynchronous Page Transitions in Vanilla JavaScript",
+  title: "Enzo Ludot | Senior Product Designer",
     description: "In this tutorial, we'll build a lightweight async page transition system from scratch using vanilla JavaScript, GSAP, and Vite",
 
   },

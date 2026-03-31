@@ -1,103 +1,274 @@
 /* ============================================
-   Preloader — Jonas Reymondin style
-   Light bg · centered · half-width · rolling digits
+   Preloader — Vercel-inspired minimal loader
+   Clean dark bg · centered progress · subtle type
    ============================================ */
 
+/* ── Swatches ──────────────────────────────────── */
+.loader {
+  --l-black: #000000;
+  --l-dark: #111111;
+  --l-gray: var(--v-text-tertiary);
+  --l-white: var(--v-text-primary);
+  --l-accent: var(--v-accent);
+  --l-margin: clamp(1rem, 1rem + 8 / 960 * (100vw - 480px), 2rem);
+}
+
+/* ── Wrapper ──────────────────────────────────── */
 .loader {
   position: fixed;
   inset: 0;
   z-index: 10001;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  padding: var(--l-margin);
+  background-color: var(--l-black);
+  height: 100svh;
   pointer-events: all;
   overflow: hidden;
+  display: block;
+  will-change: opacity;
 }
 
-/* ── Background layer (animated separately) ─────────────── */
+/* ── Background layer (for wipe animation) ────── */
 .loader__bg {
   position: absolute;
   inset: 0;
-  background: #f0f0f0;
-  z-index: -1;
-  will-change: opacity;
+  background: var(--l-black);
+  z-index: 0;
+  will-change: transform;
 }
 
-/* ── Inner: left half, space-between ──────────────────────── */
-.loader__inner {
-  display: flex;
+/* ── Centered vertical midline ────────────────── */
+.loader__mid-wrap {
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
-  width: calc(50% + clamp(1rem, 1rem + 8 / 960 * (100vw - 480px), 2rem));
-  padding: clamp(1rem, 1rem + 8 / 960 * (100vw - 480px), 2rem);
-  color: #0a0a0a;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: absolute;
+  inset: 0%;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.loader__midline {
+  background-color: var(--v-border);
+  width: 1px;
+  height: 100%;
+  position: relative;
+}
+
+/* ── Status text (top-left) ───────────────────── */
+.loader__status {
   font-family: var(--font-family-base);
-  font-size: clamp(0.875rem, 0.875rem + 2 / 960 * (100vw - 480px), 1.125rem);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  line-height: 1.1em;
+  color: var(--v-text-secondary);
+  margin: 0;
   position: relative;
-  z-index: 1;
-  will-change: opacity;
+  z-index: 2;
+  visibility: hidden;
+  opacity: 0;
 }
 
-@media only screen and (max-width: 900px) {
-  .loader__inner {
-    width: 100%;
-  }
+.loader__status-hl {
+  color: var(--v-text-tertiary);
 }
 
-/* ── Text: reveal from below ──────────────────────────────── */
-.loader__text {
-  overflow: hidden;
-}
-
-.loader__text span {
-  display: inline-block;
-  will-change: transform;
-}
-
-/* ── Rolling number (slot machine digits) ─────────────────── */
-.loader__rolling {
-  display: flex;
+/* ── Dials (vertical column, right edge) ──────── */
+.loader__dials {
+  margin-right: var(--l-margin);
+  padding-top: var(--l-margin);
+  padding-bottom: var(--l-margin);
+  flex-flow: column;
+  justify-content: space-between;
   align-items: center;
+  width: 1rem;
+  height: 100%;
+  display: flex;
+  position: absolute;
+  inset: 0% 0% 0% auto;
   overflow: hidden;
-  line-height: 1;
-  position: relative;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 2;
 }
 
-.loader__digit {
-  display: inline-block;
-  height: 1em;
-  min-width: 0.6em;
-  overflow: hidden;
+.loader__dial {
+  background-color: var(--v-border);
+  width: 100%;
+  height: 1px;
   position: relative;
-  line-height: 1;
   will-change: transform;
 }
 
-.loader__digit-track {
+.loader__dial--accent {
+  background-color: var(--v-accent);
+}
+
+.loader__dial--white {
+  background-color: var(--v-text-tertiary);
+}
+
+.loader__dial--gray {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Percentage counter (bottom, full-width) ──── */
+.loader__percentt {
+  height: 100%;
+  justify-content: space-between;
+  align-items: flex-end;
+  display: flex;
+  position: absolute;
+  inset: 0%;
+  z-index: 2;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.loader__percent-wrap {
+  padding-top: 1.1rem;
+  padding-bottom: var(--l-margin);
+  border-top: 1px solid var(--v-border);
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  width: 100%;
+  height: auto;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  will-change: transform, height;
+}
+
+.loader__percent-contain {
+  padding-left: var(--l-margin);
+  gap: 0.3rem;
+  display: flex;
+  position: relative;
+}
+
+.loader__percent {
+  font-family: var(--font-family-base);
+  font-size: clamp(13vw, 12rem, 4vw);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--v-text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.loader__percent-icon {
+  color: var(--v-text-tertiary);
+}
+
+/* ── Details (left side, top: 50svh) ──────────── */
+.loader__details-wrap {
+  width: 40%;
   display: flex;
   flex-direction: column;
+  gap: 3rem;
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  will-change: transform;
+  top: 50svh;
+  left: var(--l-margin);
+  z-index: 2;
+  visibility: hidden;
+  opacity: 0;
 }
 
-.loader__digit-track span {
+.loader__details-top {
   display: flex;
-  flex-shrink: 0;
-  height: 1em;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  line-height: 1;
-  user-select: none;
+  flex-direction: column;
+  gap: 4rem;
 }
 
-/* ── Complete: remove from flow ─────────────────────────── */
+.loader__details-blocks {
+  gap: 8px;
+  display: flex;
+}
+
+.loader__block {
+  background-color: var(--v-accent);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 2px;
+}
+
+.loader__block[data-pulse] {
+  animation: loader-pulse 1.6s ease-in-out infinite;
+}
+
+.loader__block--stroke {
+  border: 1px solid var(--v-border-hover);
+  background-color: transparent;
+}
+
+@keyframes loader-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+.loader__details-text {
+  display: flex;
+  gap: 4rem;
+}
+
+.loader__details-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.loader__mono {
+  font-family: var(--font-family-base);
+  font-size: clamp(12px, 0.9vw, 15px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--v-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.loader__mono--dim {
+  color: var(--v-text-tertiary);
+  width: 100%;
+}
+
+.loader__mono--indent {
+  padding-left: 1rem;
+}
+
+/* ── Complete: remove from flow ─────────────── */
 .loader.is-done {
   pointer-events: none;
   visibility: hidden;
+  display: none;
+}
+
+/* ── Responsive (mobile) ────────────────────── */
+@media only screen and (max-width: 768px) {
+  .loader__percent {
+    font-size: clamp(15vw, 9rem, 3vw);
+  }
+
+  .loader__details-wrap {
+    width: 100%;
+    top: 20svh;
+  }
+
+  .loader__details-text {
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .loader__dials {
+    width: 1rem;
+  }
 }

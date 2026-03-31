@@ -2,9 +2,13 @@ import { gsap } from "gsap";
 
 import { CustomEase } from "gsap/CustomEase";
 import { SplitText } from "gsap/dist/SplitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
 gsap.registerPlugin(CustomEase);
 gsap.registerPlugin(SplitText);
+gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollToPlugin);
 
 export const customEases = {
   pageTransition: CustomEase.create(
@@ -17,6 +21,6 @@ export const customEases = {
   ),
 };
 
-export { gsap, SplitText };
+export { gsap, SplitText, CustomEase, ScrollTrigger, ScrollToPlugin };
 
-export default { gsap, customEases, SplitText };
+export default { gsap, customEases, SplitText, CustomEase, ScrollTrigger, ScrollToPlugin };

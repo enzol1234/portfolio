@@ -20,12 +20,27 @@ dl {
 .hero_content {
   width: 100%;
   display: grid;
+  grid-template-columns: 1fr;
   grid-template-rows: 1fr auto;
   height: 100%;
-  overflow: hidden;
+  overflow: visible;
   opacity: 0;
-  padding-top: 80px;
+  padding: 56px var(--home-side-padding, 20px) 0;
+  box-sizing: border-box;
 }
+
+.hero__bottom {
+  grid-column: 1 / -1;
+}
+
+/* Experiments: hero + fluid sections scroll over the shader hero text */
+[data-namespace="experiments"] .hero {
+  position: relative;
+  z-index: 3;
+  background-color: var(--v-bg);
+}
+
+
 
 .hero {
   display: flex;
@@ -33,6 +48,7 @@ dl {
   align-items: stretch;
   width: 100%;
   height: 100vh;
+  overflow: hidden;
 }
 
 .hero_content li {
@@ -55,7 +71,7 @@ dl {
   overflow: hidden;
 }
 .inner_lines {
-  background-color: black;
+  background-color: var(--v-border);
   width: 100%;
   height: 100%;
 }
@@ -95,31 +111,133 @@ h1 {
   transform: translateZ(0);
 }
 
+/* ── SOTD SplitText animation wrappers (global) ────────── */
+/* Line wrapper: clips overflow so words can rise from below */
+.sotd-split-line {
+  display: block;
+  height: fit-content;
+  overflow: hidden;
+  position: relative;
+  padding-right: 0.15em; /* prevent right-edge glyph clipping on large titles */
+}
+
+/* Word wrapper: the element that actually translates */
+.sotd-split-word {
+  display: inline-block;
+  will-change: transform;
+}
+
 .links_codrops {
   position: absolute;
-  top: 32px;
-  left: 32px;
-  right: 32px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
+  top: 0;
+  left: 0;
+  right: 0;
   pointer-events: auto;
   z-index: 20;
 }
 
+/* ═══ Legacy nav (non-home pages) ═══ */
 .links_left {
-  display: flex;
-  align-items: center;
-  will-change: transform, opacity, filter;
+  position: absolute;
+  top: 25px;
+  left: 25px;
+}
+
+.links_left link-c,
+.links_left a {
+  font-family: var(--font-family-base);
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  color: inherit;
+  text-decoration: none;
 }
 
 .links_right {
-  margin-left: auto;
+  position: absolute;
+  top: 25px;
+  right: 25px;
   display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 1.4em;
 }
+
+/* On home page, shift links_right left to make room for Discover */
+.hero--slider .links_right {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.links_right link-c,
+.links_right a {
+  font-family: var(--font-family-base);
+  font-size: clamp(11px, 0.78vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.links_right link-c:hover,
+.links_right a:hover {
+  opacity: 0.5;
+}
+
+/* ═══ Discover + animated scroll-line ═══ */
+.quicknav__discover {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8em;
+  margin-left: auto;
+  pointer-events: auto;
+  mix-blend-mode: difference;
+  z-index: 10;
+}
+
+.quicknav__discover-text {
+  font-family: var(--font-family-base);
+  font-size: clamp(11px, 0.78vw, 13px);
+  font-weight: 450;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+/* Animated vertical scroll indicator line */
+.quicknav__scroll-line {
+  width: 1px;
+  height: 6em;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.quicknav__scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  animation: scrollLineMove 2.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+@keyframes scrollLineMove {
+  0%   { top: -100%; }
+  40%  { top: 0%; }
+  60%  { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* ── Experiments — styles in experiments.css ── */
+
+
+
 @media (max-width: 900px) {
   .lists_c {
     width: 100%;
@@ -150,15 +268,115 @@ h1 {
 
   .links_codrops {
     position: absolute;
-    top: 20px;
-    left: 20px;
-    right: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    font-size: var(--text-caption);
-    gap: 10px;
+    top: 12px;
+    left: 12px;
+    right: 12px;
     pointer-events: auto;
     z-index: 20;
   }
+
+  .quicknav__discover {
+    top: 12px;
+    right: 12px;
+  }
+
+  .quicknav__scroll-line {
+    height: 4em;
+  }
+
+  .links_left {
+    top: 12px;
+    left: 12px;
+  }
+
+  .links_right {
+    top: 12px;
+    right: 12px;
+    gap: 1em;
+  }
 }
+
+/* ════════════════════════════════════════════════
+   CINEMATIC ZOOM TRANSITION OVERLAY
+   ════════════════════════════════════════════════ */
+.zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.zoom-overlay__img {
+  position: absolute;
+  object-fit: cover;
+  will-change: transform;
+  transform-origin: center center;
+  border-radius: 4px;
+}
+
+.zoom-dimmer {
+  position: fixed;
+  inset: 0;
+  background: var(--v-bg-secondary);
+  opacity: 0;
+  z-index: 998;
+  pointer-events: none;
+  will-change: opacity, backdrop-filter;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+}
+
+/* ── Transition text overlay (inside .zoom-overlay) ────── */
+.zoom-hero-text {
+  position: absolute;
+  bottom: clamp(40px, 6vh, 80px);
+  left: clamp(32px, 4vw, 80px);
+  max-width: 70%;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.zoom-hero-text__title {
+  font-family: var(--font-family-base);
+  font-size: clamp(48px, 7vw, 100px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: #fff;
+  margin: 0;
+}
+
+.zoom-hero-text__tagline {
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.55;
+  margin-top: clamp(12px, 1.5vh, 20px);
+  max-width: 520px;
+}
+
+/* ── Mid-section cover (gallery) ─────────────── */
+.pj-cover--mid {
+  width: var(--pj-wide, min(1200px, 100% - 48px));
+  margin: 0 auto;
+  margin-bottom: clamp(80px, 12vh, 140px);
+}
+
+.pj-cover--mid .pj-cover__wrap {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  border-radius: 6px;
+  background-color: var(--pj-surface, #111);
+}
+
+.pj-cover--mid .pj-cover__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transform-origin: center;
+}
+

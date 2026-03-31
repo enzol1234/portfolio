@@ -4,4 +4,9 @@
 @import "./pages/app.css";
 @import "./pages/slider.css";
 @import "./pages/case.css";
+@import "./pages/archive.css";
+@import "./pages/contact.css";
+@import "./pages/experiments.css";
+
 @import "./variables.css";
+@import "./transition-overlay.css";

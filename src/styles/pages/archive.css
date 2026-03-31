@@ -1,0 +1,473 @@
+/* ============================================
+   Archive — olivierlarose.com exact replica
+   Built from the actual source CSS values.
+   ============================================ */
+
+/* ── Scoping ─────────────────────────────────── */
+[data-namespace="archive"] main {
+  background-color: var(--v-bg-secondary);
+}
+
+.arc {
+  position: relative;
+  width: 100%;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════
+   FIXED HEADER
+   ═══════════════════════════════════════════════ */
+.arc__header {
+  display: flex;
+  position: fixed;
+  align-items: flex-end;
+  width: 100%;
+  justify-content: space-between;
+  padding: 20px;
+  text-transform: uppercase;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family-base);
+}
+
+.arc__header h1 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.arc__nav {
+  display: flex;
+  gap: 20px;
+}
+
+.arc__nav a {
+  cursor: pointer;
+  position: relative;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-family: var(--font-family-base);
+}
+
+.arc__nav a::before {
+  content: "";
+  display: block;
+  height: 1px;
+  width: 0;
+  background-color: #fff;
+  position: absolute;
+  top: 120%;
+  transition: width 0.5s ease-out;
+}
+
+.arc__nav a:hover::before {
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════════
+   RIGHT SIDEBAR — description + large title
+   Fully contained within the viewport on desktop.
+   ═══════════════════════════════════════════════ */
+.arc__sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 2rem;
+  width: 100%;
+  padding: 8rem 20px 2rem;
+  opacity: 1;
+  transition: opacity 0.3s cubic-bezier(.25,.46,.45,.94);
+  will-change: opacity;
+}
+
+.arc__sidebar-desc {
+  font-size: 14px;
+  font-family: var(--font-family-base);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 100%;
+}
+
+.arc__sidebar-title {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.arc__sidebar-title svg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  display: block;
+  color: #fff;
+  opacity: 0.15;
+}
+
+/* ═══════════════════════════════════════════════
+   PROJECT LIST CONTAINER
+   ═══════════════════════════════════════════════ */
+.arc__projects {
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 70px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 60px;
+  position: relative;
+  background-color: var(--v-bg-secondary);
+  min-height: calc(100vh - 70px);
+}
+
+/* ── Table header ────────────────────────────── */
+.arc__thead {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr auto;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #b1b1b1;
+  font-family: var(--font-family-base);
+  font-weight: 400;
+}
+
+.arc__thead p {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arc__thead p:nth-of-type(2),
+.arc__thead p:nth-of-type(3) {
+  display: none;
+}
+
+.arc__thead p:nth-of-type(4) {
+  text-align: right;
+}
+
+/* ── Separator line ──────────────────────────── */
+.arc__line {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.15);
+  width: 0;
+  will-change: width;
+  position: relative;
+}
+
+/* ── Project row ─────────────────────────────── */
+.arc__row {
+  cursor: pointer;
+}
+
+.arc__row-head {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr auto;
+  cursor: pointer;
+  position: relative;
+  z-index: 22;
+  overflow: hidden;
+  padding: 0.5rem 0;
+}
+
+.arc__row-head p {
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.arc__row-head p:first-of-type {
+  font-weight: var(--fw-medium, 500);
+}
+
+.arc__row-head p:nth-of-type(2),
+.arc__row-head p:nth-of-type(3) {
+  display: none;
+}
+
+.arc__row-head p:nth-of-type(4) {
+  text-align: right;
+}
+
+/* Gallery preview — hidden on mobile */
+.arc__gallery {
+  display: none;
+}
+
+.arc__gallery-inner {
+  display: none;
+}
+
+/* WebGL canvas overlay */
+.arc__webgl-canvas {
+  display: none;
+}
+
+.arc__gallery-item {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════
+   TABLET — 800px+
+   ═══════════════════════════════════════════════ */
+@media (min-width: 800px) {
+  /* Header */
+  .arc__header h1 {
+    font-size: 13px;
+  }
+
+  .arc__nav a {
+    font-size: 13px;
+  }
+
+  /* Projects */
+  .arc__projects {
+    min-height: 100vh;
+    padding-top: 110px;
+  }
+
+  /* Thead — show all 4 columns, grid */
+  .arc__thead {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 0.5fr 1.5fr 1fr 0.5fr;
+  }
+
+  .arc__thead p:first-of-type {
+    width: auto;
+  }
+
+  .arc__thead p:nth-of-type(2) {
+    display: block;
+  }
+
+  .arc__thead p:nth-of-type(3) {
+    display: block;
+  }
+
+  .arc__thead p:nth-of-type(4) {
+    width: auto;
+    text-align: right;
+  }
+
+  /* Row head — show all 4 columns, grid */
+  .arc__row-head {
+    grid-template-columns: 0.5fr 1.5fr 1fr 0.5fr;
+  }
+
+  .arc__row-head p {
+    font-size: 15px;
+  }
+
+  .arc__row-head p:first-of-type {
+    width: auto;
+  }
+
+  .arc__row-head p:nth-of-type(2) {
+    display: block;
+  }
+
+  .arc__row-head p:nth-of-type(3) {
+    display: block;
+  }
+
+  .arc__row-head p:nth-of-type(4) {
+    width: auto;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   DESKTOP — 1200px+
+   ═══════════════════════════════════════════════ */
+@media (min-width: 1200px) {
+
+  /* ── Two-column layout: list left, sidebar fixed right ── */
+  .arc__sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100vh;
+    max-width: 44rem;
+    padding: 10rem 20px 2rem;
+    gap: 2rem;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    box-sizing: border-box;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .arc__sidebar-desc {
+    font-size: 15px;
+    pointer-events: auto;
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+
+  .arc__sidebar-title {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .arc__sidebar-title svg {
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .arc__projects {
+    width: 55%;
+  }
+
+  /* Row head */
+  .arc__row-head {
+    transition: color 0.15s;
+  }
+
+  /* ══ Gallery overlay — invisible DOM figures for WebGL mesh positioning ══ */
+  .arc__gallery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 49;
+    padding: 3rem;
+  }
+
+  .arc__gallery-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    max-width: 38rem;
+  }
+
+  .arc__gallery-item {
+    display: block;
+    aspect-ratio: 1.92 / 1.2;
+    width: 100%;
+    flex-shrink: 0;
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Three.js WebGL canvas — fixed overlay above the DOM figures */
+  .arc__webgl-canvas {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    will-change: opacity;
+  }
+
+  /* ── Row dimming on hover ── */
+  .arc__row,
+  .arc__thead,
+  .arc__line {
+    transition: opacity 0.3s cubic-bezier(.25,.46,.45,.94);
+  }
+
+  .arc__header {
+    transition: opacity 0.3s cubic-bezier(.25,.46,.45,.94) !important;
+  }
+
+  .arc--hovering .arc__row {
+    opacity: 0.1;
+  }
+
+  .arc--hovering .arc__row.is-hovered {
+    opacity: 1;
+  }
+
+  .arc--hovering .arc__thead,
+  .arc--hovering .arc__line {
+    opacity: 0.1;
+  }
+
+  .arc--hovering .arc__header {
+    opacity: 0.1;
+  }
+
+  /* Sidebar also dims when hovering list items */
+  .arc--hovering .arc__sidebar {
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  /* Accent color — hovered row text turns Vercel blue */
+  .arc--hovering .arc__row.is-hovered .arc__row-head {
+    color: var(--v-accent);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   LARGE — 1800px+
+   ═══════════════════════════════════════════════ */
+@media (min-width: 1800px) {
+  /* Row head */
+  .arc__row-head p {
+    font-size: 17px;
+  }
+
+  .arc__sidebar-desc {
+    font-size: 16px;
+  }
+
+  .arc__sidebar {
+    max-width: 50rem;
+    padding-top: 12rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .arc__row-head p {
+    top: 0 !important;
+    transform: none !important;
+  }
+
+  .arc__thead p {
+    transform: none !important;
+  }
+
+  .arc__line {
+    width: 100% !important;
+  }
+}

@@ -17,13 +17,14 @@ const routes = {
     namespace: "experiments",
     loader: () => import("./pages/experiments/experiments.js"),
   },
-  "/process": {
-    namespace: "process",
-    loader: () => import("./pages/process/process.js"),
-  },
+
   "/archive": {
     namespace: "archive",
     loader: () => import("./pages/archive/archive.js"),
+  },
+  "/contact": {
+    namespace: "contact",
+    loader: () => import("./pages/contact/contact.js"),
   },
 };
 
@@ -57,6 +58,17 @@ class Router {
     this.currentNamespace = null;
     this.isTransitioning = false;
     this.preloader = null;
+    this._prefetchCache = new Map();
+  }
+
+  /** Prefetch a route module (call on pointerdown for instant click response) */
+  prefetch(path) {
+    if (this._prefetchCache.has(path)) return;
+    const route = matchRoute(path);
+    if (route) {
+      const promise = route.loader();
+      this._prefetchCache.set(path, promise);
+    }
   }
 
   async init(preloader) {
@@ -92,6 +104,10 @@ class Router {
     const container = document.querySelector('[data-transition="container"]');
     container.setAttribute("data-namespace", route.namespace);
 
+    /* Mirror namespace on #app so global nav can be hidden per-page via CSS */
+    const app = document.getElementById("app");
+    if (app) app.setAttribute("data-page", route.namespace);
+
     const hasPreloader = !!this.preloader;
 
     if (pageModule.init) {
@@ -113,15 +129,15 @@ class Router {
     }
   }
 
-  async navigate(path) {
+  async navigate(path, transitionData = {}) {
     if (this.isTransitioning) return;
     if (window.location.pathname === path) return;
 
     window.history.pushState({}, "", path);
-    await this.performTransition(path);
+    await this.performTransition(path, transitionData);
   }
 
-  async performTransition(path) {
+  async performTransition(path, transitionData = {}) {
     if (this.isTransitioning) return;
     this.isTransitioning = true;
 
@@ -133,20 +149,23 @@ class Router {
       const isSameProject = this.currentNamespace === route.namespace && this.currentNamespace !== "project";
       if (isSameProject) return;
 
-      if (this.currentPage?.cleanup) {
-        this.currentPage.cleanup();
-      }
+      // Use prefetched module if available, otherwise start loading now
+      const modulePromise = this._prefetchCache.get(path) || route.loader();
+      this._prefetchCache.delete(path);
 
-      const pageModule = await route.loader();
+      const cleanupFn = this.currentPage?.cleanup || null;
 
+      // Start fade-out IMMEDIATELY + load module in parallel
+      // → no dead time between click and visual response
       await executeTransition({
         currentNamespace: this.currentNamespace,
         nextNamespace: route.namespace,
-        nextHTML: pageModule.default(),
-        nextModule: pageModule,
+        modulePromise,
+        transitionData,
+        cleanupFn,
       });
 
-      this.currentPage = pageModule;
+      this.currentPage = await modulePromise;
       this.currentNamespace = route.namespace;
     } finally {
       this.isTransitioning = false;

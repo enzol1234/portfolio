@@ -145,6 +145,9 @@ export class SliderBackground {
     this.introCameraZ = 5;      // camera z target (starts further back)
     this.introChromatic = 0;    // intro chromatic burst
 
+    // External slide change callback
+    this._onSlideChangeCb = null;
+
     // ── Raycaster for mesh hover detection ────────────────────────────
     this._raycaster = new THREE.Raycaster();
     this._mouseNDC = new THREE.Vector2(-9, -9); // offscreen default
@@ -166,7 +169,8 @@ export class SliderBackground {
   init(container, options = {}) {
     if (!container) return;
 
-    const { fadeIn = false, introCollapsed = false } = options;
+    const { fadeIn = false, introCollapsed = false, externalScroll = false } = options;
+    this.useExternalScroll = externalScroll;
 
     this.container = container;
     this.introCollapsed = introCollapsed;
@@ -215,8 +219,10 @@ export class SliderBackground {
     // ── Post-processing (chromatic aberration) ────────────────────────
     this._initPostProcessing();
 
-    // ── Lenis smooth scroll ───────────────────────────────────────────
-    this._initLenis();
+    // ── Lenis smooth scroll (skipped in external-scroll mode) ─────────
+    if (!this.useExternalScroll) {
+      this._initLenis();
+    }
 
     // Pre-compute slide layout
     this._computeLayout();
@@ -544,18 +550,21 @@ export class SliderBackground {
   }
 
   _bindEvents() {
-    // Wheel is handled by Lenis — only bind drag/touch for direct interaction
-    window.addEventListener("touchstart", this._onTouchStart, {
-      passive: false,
-    });
-    window.addEventListener("touchmove", this._onTouchMove, {
-      passive: false,
-    });
-    window.addEventListener("touchend", this._onTouchEnd);
-    window.addEventListener("mousedown", this._onMouseDown);
-    window.addEventListener("mousemove", this._onMouseMove);
+    // In external-scroll mode, native page scroll drives the slider
+    // — only keep raycaster for hover detection.
+    if (!this.useExternalScroll) {
+      window.addEventListener("touchstart", this._onTouchStart, {
+        passive: false,
+      });
+      window.addEventListener("touchmove", this._onTouchMove, {
+        passive: false,
+      });
+      window.addEventListener("touchend", this._onTouchEnd);
+      window.addEventListener("mousedown", this._onMouseDown);
+      window.addEventListener("mousemove", this._onMouseMove);
+      window.addEventListener("mouseup", this._onMouseUp);
+    }
     window.addEventListener("mousemove", this._onPointerMoveRay);
-    window.addEventListener("mouseup", this._onMouseUp);
   }
 
   _bindProjectSelectorEvents() {
@@ -672,6 +681,49 @@ export class SliderBackground {
     return this._hoveringMesh;
   }
 
+  /** @returns {number} index of the slide closest to viewport center */
+  getActiveSlideIndex() {
+    return this.activeSlideIndex;
+  }
+
+  /** Pause the slider's own Lenis (so native scroll can take over) */
+  pauseLenis() {
+    if (this.lenis) this.lenis.stop();
+  }
+
+  /** Resume the slider's own Lenis */
+  resumeLenis() {
+    if (this.lenis) this.lenis.start();
+  }
+
+  /** Register a callback fired every time the active slide changes */
+  onSlideChange(cb) {
+    this._onSlideChangeCb = cb;
+  }
+
+  /**
+   * Set normalised scroll progress from an external controller (0 → 1).
+   * Maps to the full slide range (first slide centred → last slide centred).
+   */
+  setScrollProgress(progress) {
+    const range = this.slideOffsets[this.totalSlides - 1];
+    this.scrollTarget = progress * range;
+  }
+
+  /** World-space distance from the first to last slide centre. */
+  getScrollRange() {
+    return this.slideOffsets[this.totalSlides - 1];
+  }
+
+  /**
+   * Register a callback for when the project selector wants to jump
+   * to a specific normalised progress (used in external-scroll mode so
+   * the parent can scroll the page to the right pin position).
+   */
+  onScrollToRequest(cb) {
+    this._onScrollToRequest = cb;
+  }
+
   /**
    * Raycast and return the index of the slide mesh under the pointer.
    * Returns -1 if no mesh is hit.
@@ -687,6 +739,56 @@ export class SliderBackground {
     const hits = this._raycaster.intersectObjects(this.meshes, false);
     if (hits.length > 0) return hits[0].object.userData.index;
     return -1;
+  }
+
+  /**
+   * Project a mesh's 3D bounding box to screen-space pixel coordinates.
+   * Returns { top, left, width, height, imgSrc } or null.
+   */
+  getMeshScreenRect(meshIndex) {
+    if (meshIndex < 0 || meshIndex >= this.meshes.length) return null;
+    if (!this.camera || !this.canvas) return null;
+
+    const mesh = this.meshes[meshIndex];
+    const canvasRect = this.canvas.getBoundingClientRect();
+    const w = canvasRect.width;
+    const h = canvasRect.height;
+
+    // Get the mesh's geometry bounding box in local space
+    mesh.geometry.computeBoundingBox();
+    const box = mesh.geometry.boundingBox.clone();
+
+    // Apply mesh world transform
+    const corners3D = [
+      new THREE.Vector3(box.min.x, box.min.y, 0),
+      new THREE.Vector3(box.max.x, box.min.y, 0),
+      new THREE.Vector3(box.min.x, box.max.y, 0),
+      new THREE.Vector3(box.max.x, box.max.y, 0),
+    ];
+
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+
+    corners3D.forEach((corner) => {
+      corner.applyMatrix4(mesh.matrixWorld);
+      corner.project(this.camera);
+
+      // NDC → pixel
+      const px = (corner.x * 0.5 + 0.5) * w + canvasRect.left;
+      const py = (-corner.y * 0.5 + 0.5) * h + canvasRect.top;
+
+      if (px < minX) minX = px;
+      if (py < minY) minY = py;
+      if (px > maxX) maxX = px;
+      if (py > maxY) maxY = py;
+    });
+
+    return {
+      top: minY,
+      left: minX,
+      width: maxX - minX,
+      height: maxY - minY,
+      imgSrc: slides[meshIndex]?.img || null,
+    };
   }
 
   _onResize() {
@@ -710,6 +812,14 @@ export class SliderBackground {
 
   _scrollToIndex(index) {
     if (!this.totalSlides) return;
+
+    // In external-scroll mode, ask the parent controller to scroll the page
+    if (this.useExternalScroll && this._onScrollToRequest) {
+      const range = this.slideOffsets[this.totalSlides - 1];
+      const progress = this.slideOffsets[index] / range;
+      this._onScrollToRequest(progress);
+      return;
+    }
 
     const targetOffset = this.slideOffsets[index];
     const currentWrapped = wrap(this.scrollTarget, this.loopLength);
@@ -753,8 +863,9 @@ export class SliderBackground {
         this.scrollMomentum = 0;
     }
 
+    const smoothingRate = this.useExternalScroll ? 0.12 : config.smoothing;
     this.scrollPosition +=
-      (this.scrollTarget - this.scrollPosition) * config.smoothing;
+      (this.scrollTarget - this.scrollPosition) * smoothingRate;
 
     const frameDelta = this.scrollPosition - previousScroll;
 
@@ -855,6 +966,10 @@ export class SliderBackground {
           item.classList.toggle("is-active", isActive);
         });
       }
+      // Fire external callback
+      if (this._onSlideChangeCb) {
+        this._onSlideChangeCb(this.activeSlideIndex, this.totalSlides);
+      }
     }
 
     // ── Render: scene → renderTarget → post-processing quad ──────────
@@ -884,6 +999,8 @@ export class SliderBackground {
     }
 
     this.clickAudio = null;
+    this._onSlideChangeCb = null;
+    this._onScrollToRequest = null;
 
     this._unbindEvents();
     window.removeEventListener("resize", this._onResize);
